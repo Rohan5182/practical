@@ -1,0 +1,13 @@
+# .github/workflows/health.yml
+name: System Health Check
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "System health check at $(date)"
+          df -h
+          free -m
